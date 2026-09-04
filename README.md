@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/assets/fashionlab-hero.svg" alt="FashionLab — Open AI Fashion Studio" width="100%" />
-</p>
-
 <h1 align="center">FashionLab</h1>
 
 <p align="center">
@@ -10,6 +6,8 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Community%20Non--Commercial%20v1.0-6E56CF?style=for-the-badge"></a>
+  <img alt="Commercial use" src="https://img.shields.io/badge/commercial%20use-separate%20license-E11D48?style=for-the-badge">
   <img alt="Version" src="https://img.shields.io/badge/version-0.0.32-8B5CF6?style=for-the-badge">
   <img alt="Status" src="https://img.shields.io/badge/status-pre--alpha-F59E0B?style=for-the-badge">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?style=for-the-badge&logo=python&logoColor=white">
@@ -516,9 +514,21 @@ Please use the included bug/feature templates and pull-request checklist.
 
 ---
 
-## ⚖️ Models, licenses & responsible use
+## ⚖️ License, models & responsible use
 
-FashionLab itself is licensed under **Apache-2.0**. Third-party models, weights, datasets, plugins and research repositories have their **own** licenses and usage restrictions. FashionLab does not invent licensing metadata; if a model's terms are unknown, review its repository/license before using it commercially.
+FashionLab is distributed under the **[Community Non-Commercial License v1.0](LICENSE)**.
+
+| Use | Status |
+|---|---|
+| Personal, educational, academic, research, evaluation and hobby use | ✅ Permitted, subject to the License |
+| Inspecting, studying and modifying the source for non-commercial use | ✅ Permitted |
+| Redistributing the Software or modified versions for non-commercial use | ✅ Permitted, subject to the License's attribution and redistribution conditions |
+| Commercial deployment, paid services, SaaS, internal for-profit business use, or incorporation into commercial products | 🚫 **Not permitted without prior written authorization or a separate commercial license from Cyanex** |
+
+> [!IMPORTANT]
+> **Commercial use requires a separate license.** For commercial licensing, deployment, enterprise use, SaaS/hosting, paid services, or special permissions, contact **Cyanex** at [maliksaad277@email.com](mailto:maliksaad277@email.com) or via [GitHub](https://github.com/Cyanex1702).
+
+Third-party models, weights, datasets, plugins, research repositories and other dependencies remain subject to their **own** licenses and terms. FashionLab's license does not override third-party licensing requirements.
 
 > [!CAUTION]
 > AI fashion output is a visualization. Material appearance, accessory placement, fit, sizing, body geometry, logos and garment details can be inaccurate. Review generated output before ecommerce, editorial, manufacturing or other consequential use.
@@ -549,4 +559,3 @@ FashionLab itself is licensed under **Apache-2.0**. Third-party models, weights,
   <strong>FashionLab · Open AI Fashion Studio</strong><br/>
   Build the fashion workflow once. Swap the model when the ecosystem moves.
 </p>
-# Fashionlab-AI
