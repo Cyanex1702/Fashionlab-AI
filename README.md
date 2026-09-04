@@ -10,7 +10,6 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-6E56CF?style=for-the-badge"></a>
   <img alt="Version" src="https://img.shields.io/badge/version-0.0.32-8B5CF6?style=for-the-badge">
   <img alt="Status" src="https://img.shields.io/badge/status-pre--alpha-F59E0B?style=for-the-badge">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?style=for-the-badge&logo=python&logoColor=white">
