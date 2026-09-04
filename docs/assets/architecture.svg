@@ -1,0 +1,25 @@
+<svg width="1200" height="500" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">FashionLab modular architecture</title>
+  <desc id="desc">Frontend and clients call FastAPI and a job queue, which dispatch to model providers through routing and optimization layers.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B5CF6"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#34D399"/></linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#65728F"/></marker>
+  </defs>
+  <rect width="1200" height="500" rx="30" fill="#0B1020"/>
+  <g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+    <text x="60" y="64" fill="white" font-size="25" font-weight="750">One core. Many surfaces. Replaceable model runtimes.</text>
+    <text x="60" y="92" fill="#8290AC" font-size="14">Heavy AI dependencies stay behind explicit provider boundaries and capability checks.</text>
+    <g fill="#121A2B" stroke="#2E3A54" stroke-width="1.5">
+      <rect x="55" y="150" width="170" height="90" rx="18"/><rect x="55" y="270" width="170" height="90" rx="18"/><rect x="260" y="210" width="180" height="90" rx="18"/>
+      <rect x="475" y="210" width="180" height="90" rx="18"/><rect x="690" y="210" width="180" height="90" rx="18"/><rect x="905" y="120" width="235" height="90" rx="18"/><rect x="905" y="240" width="235" height="90" rx="18"/><rect x="905" y="360" width="235" height="90" rx="18"/>
+    </g>
+    <g fill="white" font-size="16" font-weight="700" text-anchor="middle">
+      <text x="140" y="186">Next.js Studio</text><text x="140" y="306">CLI / SDK / Gradio</text><text x="350" y="246">FastAPI</text><text x="565" y="246">Persistent Job Queue</text><text x="780" y="246">Router + AUTO</text><text x="1022" y="156">VTON Providers</text><text x="1022" y="276">Image / Studio Providers</text><text x="1022" y="396">Plugins + Controls</text>
+    </g>
+    <g fill="#8290AC" font-size="12" text-anchor="middle">
+      <text x="140" y="209">creative workspace</text><text x="140" y="329">same reusable core</text><text x="350" y="269">typed /api/v1</text><text x="565" y="269">bounded · restart-aware</text><text x="780" y="269">capabilities · VRAM</text><text x="1022" y="180">FASHN · CatVTON · CatV2TON</text><text x="1022" y="300">Qwen edit · experimental try-off</text><text x="1022" y="420">SDK 1.0 · pose · depth · parsing</text>
+    </g>
+    <g stroke="#65728F" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M225 195H258"/><path d="M225 315C245 315 242 267 258 258"/><path d="M440 255H473"/><path d="M655 255H688"/><path d="M870 255H901"/><path d="M870 250C890 250 887 165 901 165"/><path d="M870 260C890 260 887 405 901 405"/></g>
+    <rect x="690" y="210" width="6" height="90" rx="3" fill="url(#g)"/>
+  </g>
+</svg>

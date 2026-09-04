@@ -1,0 +1,149 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fashionlab"
+version = "0.0.32"
+description = "FashionLab — Open AI Fashion Studio"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"
+authors = [{name = "FashionLab contributors"}]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "Pillow>=11,<13",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+server = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "python-multipart>=0.0.20,<1",
+]
+gradio = [
+  "gradio>=6.6,<7",
+]
+notebook = [
+  "gradio>=6.6,<7",
+  "huggingface-hub>=0.34,<2",
+]
+model-manager = [
+  "huggingface-hub>=0.34,<2",
+]
+vision = [
+  "huggingface-hub>=0.34,<2",
+  "transformers>=5.16,<6",
+]
+quality = [
+  "huggingface-hub>=0.34,<2",
+  "transformers>=5.16,<6",
+  "accelerate>=1,<2",
+]
+studio = [
+  "diffusers>=0.36,<1",
+  "transformers>=5.16,<6",
+  "accelerate>=1,<2",
+  "huggingface-hub>=0.34,<2",
+]
+tryoff = [
+  "diffusers>=0.36,<1",
+  "transformers>=5.16,<6",
+  "accelerate>=1,<2",
+  "huggingface-hub>=0.34,<2",
+]
+fashn-vton = [
+  "huggingface-hub>=0.34,<2",
+  "fashn-vton @ git+https://github.com/fashn-AI/fashn-vton-1.5.git@7c0f10af3f91ad4048fe9729c470a13ef905d25a",
+]
+
+[project.scripts]
+fashionlab = "fashionlab.cli.main:main"
+
+[dependency-groups]
+dev = [
+  "httpx2>=2.12,<3",
+  "mypy>=1.15,<2",
+  "nbformat>=5.10,<6",
+  "pre-commit>=4.1,<5",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6,<7",
+  "ruff>=0.11,<1",
+  "types-PyYAML>=6.0.12,<7",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fashionlab = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["legacy", ".venv-*", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+allowed-confusables = ["×"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/fashionlab/api/server.py" = ["B008"]
+"src/fashionlab/gradio_ui/app.py" = ["B008", "SIM117"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+files = [
+  "src/fashionlab/core",
+  "src/fashionlab/sdk",
+  "src/fashionlab/security",
+  "src/fashionlab/models/provider.py",
+  "src/fashionlab/models/registry.py",
+  "src/fashionlab/models/capabilities.py",
+  "src/fashionlab/hardware/profile.py",
+  "src/fashionlab/hardware/recommendations.py",
+  "src/fashionlab/jobs/contracts.py",
+  "src/fashionlab/jobs/queue.py",
+  "src/fashionlab/projects/contracts.py",
+  "src/fashionlab/wardrobe/contracts.py",
+  "src/fashionlab/api/schemas.py",
+]
+exclude = "^legacy/"
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["gradio", "google.colab", "IPython.display", "transformers"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*"]
+follow_imports = "skip"
+
+[tool.coverage.run]
+branch = true
+source = ["fashionlab"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

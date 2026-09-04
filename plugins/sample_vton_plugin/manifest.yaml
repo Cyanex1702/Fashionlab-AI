@@ -1,0 +1,20 @@
+schema_version: 2
+fashionlab_api: "1.0"
+id: sample-vton-plugin
+name: Sample VTON Plugin
+version: "1.0.0"
+kind: model_provider
+task: virtual_tryon
+entrypoint: adapter.py:SampleVtonProvider
+description: Minimal provider example for the FashionLab Plugin SDK.
+capabilities:
+  person_image: true
+  garment_image: true
+  garment_categories: [top, bottom]
+  seed: true
+  max_variations: 1
+license:
+  name: Apache-2.0
+  commercial_use: true
+  research_use: true
+dependencies: []

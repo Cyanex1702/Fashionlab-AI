@@ -1,0 +1,1 @@
+"""FashionLab command-line interface."""

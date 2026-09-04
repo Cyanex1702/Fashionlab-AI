@@ -1,0 +1,24 @@
+include LICENSE
+include README.md
+include SECURITY.md
+include RELEASE_CHECKLIST.md
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include CHANGELOG.md
+include SOURCE_MANIFEST.sha256
+include .env.example
+include .editorconfig
+include .gitattributes
+include .gitignore
+include .pre-commit-config.yaml
+include .python-version
+include apps/web/.nvmrc
+recursive-include docs *.md *.svg *.png
+recursive-include notebooks *.ipynb
+recursive-include plugins *.py *.yaml *.txt *.md
+recursive-include apps/gradio *.py *.md
+recursive-include apps/web *.json *.ts *.tsx *.css *.md
+recursive-include tests *.py
+recursive-include .github *.yml *.yaml *.md
+recursive-include legacy *.py *.md *.txt
+include legacy/2023/LICENSE

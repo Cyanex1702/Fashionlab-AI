@@ -1,0 +1,15 @@
+schema_version: 2
+fashionlab_api: "1.0"
+id: sample-control-plugin
+name: Sample Control Provider
+version: "1.0.0"
+kind: control_provider
+task: control
+entrypoint: adapter.py:SampleControlProvider
+description: Minimal ModelProvider whose primary task is control generation.
+capabilities:
+  seed: false
+  max_variations: 1
+license:
+  name: Apache-2.0
+  commercial_use: true

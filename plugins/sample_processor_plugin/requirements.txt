@@ -1,0 +1,1 @@
+# Uses only FashionLab core dependencies.

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# FashionLab local state / user data
+.fashionlab/
+outputs/
+projects/*.fashionlab
+models/
+model-cache/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+
+# Web
+node_modules/
+.next/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.venv-*/

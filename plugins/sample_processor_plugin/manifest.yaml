@@ -1,0 +1,15 @@
+schema_version: 2
+fashionlab_api: "1.0"
+id: sample-processor-plugin
+name: Sample Edge Processor
+version: "1.0.0"
+kind: control_processor
+task: processor
+entrypoint: adapter.py:SampleEdgeProcessor
+description: Dependency-light control processor example.
+capabilities:
+  control_type: edge
+  max_variations: 1
+license:
+  name: Apache-2.0
+  commercial_use: true
