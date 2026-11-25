@@ -22,3 +22,8 @@ recursive-include tests *.py
 recursive-include .github *.yml *.yaml *.md
 recursive-include legacy *.py *.md *.txt
 include legacy/2023/LICENSE
+
+include Start-FashionLab.bat
+recursive-include scripts *.py
+
+include Install-TryOn.bat

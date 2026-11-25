@@ -1,5 +1,6 @@
 "use client";
 
+import { selectedWardrobe, wardrobeFile } from "@/lib/wardrobe-handoff";
 import { useEffect, useMemo, useState } from "react";
 import { cancelJob, evaluateQuality, getJob, getModels, getProjects, getQualityEvaluators, outputUrl, repairQuality, submitTryOn } from "@/lib/api";
 import { formatBytes, formatSeconds, titleCase } from "@/lib/format";
@@ -20,9 +21,9 @@ export function TryOnWorkspace() {
   const [models, setModels] = useState<ModelDiagnostic[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [projectId, setProjectId] = useState("");
-  const [category, setCategory] = useState("auto");
+  const [category, setCategory] = useState("top");
   const [model, setModel] = useState("auto");
-  const [quality, setQuality] = useState("auto");
+  const [quality, setQuality] = useState("fast");
   const [variations, setVariations] = useState(1);
   const [seed, setSeed] = useState<string>("");
   const [autoFallback, setAutoFallback] = useState(false);
@@ -37,6 +38,12 @@ export function TryOnWorkspace() {
   const [qualityBusy, setQualityBusy] = useState(false);
   const [repairJob, setRepairJob] = useState<Job | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    const id = selectedWardrobe();
+    if (id) void wardrobeFile(id).then((file) => { if (active) setGarment(file); }).catch((e) => { if (active) setError(String(e)); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     void getModels().then((payload) => setModels(payload.models)).catch(() => undefined);
     void getProjects().then((payload) => setProjects(payload.projects)).catch(() => undefined);
@@ -105,6 +112,7 @@ export function TryOnWorkspace() {
       data.append("category", category);
       data.append("model", model);
       data.append("quality", quality);
+      if (model === "catvton") { data.append("width", "384"); data.append("height", "512"); data.append("precision", "fp32"); }
       data.append("variations", String(variations));
       data.append("optimization_profile", "auto");
       data.append("auto_recovery", "true");

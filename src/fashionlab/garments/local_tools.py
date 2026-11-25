@@ -131,6 +131,8 @@ def apply_pattern(
     position_y: int = 0,
     opacity: float = 0.75,
 ) -> GarmentEditResult:
+    if not math.isfinite(scale) or not math.isfinite(rotation):
+        raise ValueError("scale and rotation must be finite")
     if scale <= 0:
         raise ValueError("scale must be greater than zero")
     if not 0.0 <= opacity <= 1.0:
@@ -138,6 +140,10 @@ def apply_pattern(
     source = load_image(image, mode="RGBA").image
     tile = load_image(pattern, mode="RGBA").image
     new_size = (max(1, round(tile.width * scale)), max(1, round(tile.height * scale)))
+    if max(new_size) > 8192 or new_size[0] * new_size[1] > 16_000_000:
+        raise ValueError("scaled pattern exceeds the safe image size limit")
+    if (source.width // new_size[0] + 3) * (source.height // new_size[1] + 3) > 100_000:
+        raise ValueError("pattern repeat count exceeds the safe workload limit")
     tile = tile.resize(new_size, Image.Resampling.LANCZOS).rotate(
         rotation, expand=True, resample=Image.Resampling.BICUBIC
     )
@@ -149,6 +155,7 @@ def apply_pattern(
             canvas.alpha_composite(tile, (x, y))
     canvas.putalpha(canvas.getchannel("A").point(lambda value: int(value * opacity)))
     candidate = Image.alpha_composite(source, canvas)
+    candidate.putalpha(source.getchannel("A"))
     result = Image.composite(candidate, source, _prepare_mask(mask, source.size))
     return GarmentEditResult(
         result,

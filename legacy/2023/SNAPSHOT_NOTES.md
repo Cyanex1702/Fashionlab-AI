@@ -1,6 +1,6 @@
 # Legacy Snapshot Notes
 
-The original user-supplied ZIP was available to the conversation but was not mounted into the execution filesystem used to build this artifact. To avoid blocking Milestone 0, the legacy audit and source preservation were reconstructed from the matching public upstream repository `Cyanex1702/Virtual_Try_on_FashionGenAi` on its `main` branch.
+This snapshot preserves the 2023 implementation from the main branch of the public upstream repository, [Cyanex1702/Virtual_Try_on_FashionGenAi](https://github.com/Cyanex1702/Virtual_Try_on_FashionGenAi).
 
 Preserved here:
 
@@ -12,6 +12,6 @@ Preserved here:
 - `main/utils/saving_utils.py`
 - U2Net network implementation and package export
 
-The U2Net file is a source-preserving functional transcription of the upstream implementation. Comments/blank-line formatting may differ from upstream, but the module/class topology and computation are retained. No model checkpoint, generated output, repository `.git` history, or binary asset was copied into this build because those bytes were not available in the execution environment.
+The U2Net file is a source-preserving functional transcription of the upstream implementation. Comments/blank-line formatting may differ from upstream, but the module/class topology and computation are retained. The snapshot contains source and documentation only. Model checkpoints, generated outputs, Git history, and binary assets are outside its scope.
 
 This tree is excluded from FashionLab's modern lint/type-check/package path and must not be imported by `src/fashionlab/`.

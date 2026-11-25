@@ -21,7 +21,7 @@ Thumbs.db
 .fashionlab/
 outputs/
 projects/*.fashionlab
-models/
+/models/
 model-cache/
 *.safetensors
 *.ckpt

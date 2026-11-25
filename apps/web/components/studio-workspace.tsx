@@ -5,7 +5,7 @@ import type { Job, StudioPresets } from "@/lib/types";
 
 export function StudioWorkspace() {
   const [presets,setPresets]=useState<StudioPresets|null>(null); const [person,setPerson]=useState<File|null>(null); const [job,setJob]=useState<Job|null>(null); const [scene,setScene]=useState("white_studio"); const [lens,setLens]=useState("85mm"); const [framing,setFraming]=useState("three_quarter"); const [lighting,setLighting]=useState("softbox"); const [prompt,setPrompt]=useState("Clean editorial fashion campaign"); const [error,setError]=useState<string|null>(null);
-  useEffect(()=>{void getStudioPresets().then(setPresets).catch(()=>undefined)},[]);
+  useEffect(()=>{void getStudioPresets().then(setPresets).catch((e)=>setError(e instanceof Error ? e.message : "Could not load studio presets"))},[]);
   useEffect(()=>{if(!job||["completed","failed","cancelled"].includes(job.status))return; const timer=window.setInterval(async()=>{try{setJob(await getJob(job.id))}catch{}},900); return()=>window.clearInterval(timer)},[job]);
   async function generate(){if(!person)return; const data=new FormData(); data.append("person",person); data.append("scene",scene); data.append("lens",lens); data.append("framing",framing); data.append("lighting",lighting); data.append("prompt",prompt); try{setJob(await submitStudio(data));setError(null)}catch(err){setError(err instanceof Error?err.message:"Studio failed")}}
   const output=job?.status==="completed"&&job.result?.outputs?.length?outputUrl(job.id,job.result.outputs[0].index):null;

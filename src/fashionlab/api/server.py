@@ -8,6 +8,7 @@ import io
 import ipaddress
 import json
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
 from dataclasses import replace
@@ -229,6 +230,8 @@ def create_app(
         version=__version__,
         lifespan=lifespan,
     )
+    from fashionlab.api.boundaries import RequestBoundaryMiddleware
+    app.add_middleware(RequestBoundaryMiddleware, max_bytes=resolved_lab.settings.max_request_bytes)
     worker_labs: dict[str, FashionLab] = {}
     if isinstance(resolved_queue, MultiGPUJobQueue):
         for spec in resolved_queue.worker_specs:
@@ -2400,6 +2403,9 @@ def run_server(
             'Uvicorn is not installed. Install with: pip install -e ".[server]"'
         ) from exc
     if reload:
+        if token:
+            os.environ["FASHIONLAB_API_TOKEN"] = token
+        os.environ["FASHIONLAB_MULTI_GPU"] = str(multi_gpu).lower()
         if lab is not None:
             logging.getLogger(__name__).warning(
                 "--reload recreates FashionLab from environment settings in the child process"
@@ -2422,4 +2428,4 @@ def run_server(
 def create_default_app() -> Any:
     """Uvicorn factory used by development reload mode."""
 
-    return create_app()
+    return create_app(auth_token=resolve_api_token(), multi_gpu=os.environ.get("FASHIONLAB_MULTI_GPU", "true") == "true")

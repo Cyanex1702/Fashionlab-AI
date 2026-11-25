@@ -24,7 +24,7 @@ from fashionlab.wardrobe.contracts import (
     WardrobeItem,
 )
 
-_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 
 
 class WardrobeStore:
@@ -193,6 +193,9 @@ class WardrobeStore:
         normalized = dict(changes)
         if "name" in normalized and not str(normalized["name"]).strip():
             raise ValueError("wardrobe item name must not be empty")
+        for field in ("name", "brand", "color", "material", "pattern", "notes"):
+            if field in normalized:
+                normalized[field] = str(normalized[field]).strip()
         if "tags" in normalized:
             normalized["tags"] = tuple(
                 sorted(

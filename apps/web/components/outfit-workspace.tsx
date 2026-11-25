@@ -1,5 +1,6 @@
 "use client";
 
+import { selectedWardrobe, wardrobeFile } from "@/lib/wardrobe-handoff";
 import { useEffect, useState } from "react";
 import { getJob, getOutfitCapabilities, outputUrl, submitOutfit } from "@/lib/api";
 import type { Job, OutfitCapabilities } from "@/lib/types";
@@ -22,6 +23,12 @@ export function OutfitWorkspace() {
   const [seed, setSeed] = useState("");
   const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    const id = selectedWardrobe();
+    if (id) void wardrobeFile(id).then((file) => { if (active) setLayers((rows) => rows.map((row,index) => index === 0 ? {...row,file} : row)); }).catch((e) => { if (active) setError(String(e)); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => { void getOutfitCapabilities().then(setCaps).catch((e) => setError(String(e))); }, []);
   useEffect(() => {
     if (!job || terminal.has(job.status)) return;

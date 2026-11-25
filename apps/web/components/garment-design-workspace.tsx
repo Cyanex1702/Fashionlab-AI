@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { selectedWardrobe, wardrobeFile } from "@/lib/wardrobe-handoff";
+import { useEffect, useState } from "react";
 import { garmentMaterial, garmentPattern, garmentRecolor, garmentRedesign, garmentSketchToFashion, getJob, outputUrl } from "@/lib/api";
 import type { GarmentToolResponse, Job } from "@/lib/types";
 
@@ -21,8 +22,20 @@ export function GarmentDesignWorkspace() {
   const [material, setMaterial] = useState("denim");
   const [prompt, setPrompt] = useState("Change the garment to an oversized cream varsity jacket with dark green embroidery while preserving its construction.");
   const [error, setError] = useState<string | null>(null);
-  const preview = useMemo(() => image ? URL.createObjectURL(image) : null, [image]);
+  const [preview, setPreview] = useState<string | null>(null);
+  useEffect(() => {
+    if (!image) { setPreview(null); return; }
+    const url = URL.createObjectURL(image);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [image]);
 
+  useEffect(() => {
+    let active = true;
+    const id = selectedWardrobe();
+    if (id) void wardrobeFile(id).then((file) => { if (active) setImage(file); }).catch((e) => { if (active) setError(String(e)); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => { if (!job || ["completed", "failed", "cancelled"].includes(job.status)) return; const timer = window.setInterval(async () => { try { setJob(await getJob(job.id)); } catch {} }, 900); return () => window.clearInterval(timer); }, [job]);
 
   async function runLocal(kind: "recolor" | "material" | "pattern") {

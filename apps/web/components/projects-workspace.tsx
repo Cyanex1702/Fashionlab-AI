@@ -20,19 +20,22 @@ export function ProjectsWorkspace() {
     setActiveId(next);
     if (next) setGenerations((await getProjectGenerations(next)).generations); else setGenerations([]);
   }
-  useEffect(() => { void refreshProjects(); }, []);
-  useEffect(() => { if (activeId) void getProjectGenerations(activeId).then((x) => setGenerations(x.generations)); }, [activeId]);
+  useEffect(() => { void refreshProjects().catch((e) => setMessage(String(e))); }, []);
+  useEffect(() => { if (activeId) void getProjectGenerations(activeId).then((x) => setGenerations(x.generations)).catch((e) => setMessage(String(e))); }, [activeId]);
 
   const active = useMemo(() => projects.find((p) => p.id === activeId) ?? null, [projects, activeId]);
 
   async function addProject() {
     if (!name.trim()) return;
-    const project = await createProject(name.trim());
-    setName("");
-    await refreshProjects(project.id);
+    try {
+      const project = await createProject(name.trim());
+      setName("");
+      await refreshProjects(project.id);
+      setMessage("Project created");
+    } catch (e) { setMessage(e instanceof Error ? e.message : "Could not create project"); }
   }
   async function waitFor(jobId: string) {
-    for (let i = 0; i < 120; i += 1) {
+    for (let i = 0; i < 3600; i += 1) {
       const job = await getJob(jobId);
       if (["completed", "failed", "cancelled"].includes(job.status)) return job;
       await new Promise((resolve) => window.setTimeout(resolve, 500));
@@ -48,7 +51,8 @@ export function ProjectsWorkspace() {
         const job = kind === "reproduce"
           ? await reproduceGeneration(activeId, generation.id)
           : await branchGeneration(activeId, generation.id, { label: "Branch", quality: "high" });
-        await waitFor(job.id);
+        const finished = await waitFor(job.id);
+        if (finished.status !== "completed") throw new Error(finished.error?.message ?? `Generation ${finished.status}`);
       }
       await refreshProjects(activeId);
       setMessage(`${kind} complete`);

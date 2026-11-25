@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -113,7 +114,7 @@ class FashionLab:
             existing = {provider.id for provider in initial_providers}
             if FASHN_VTON_MODEL_ID not in existing:
                 weights = self.model_cache.path_for(FASHN_VTON_MODEL_ID, "1.5") / "weights"
-                initial_providers.append(FashnVtonProvider(weights))
+                initial_providers.append(FashnVtonProvider(Path(os.environ.get("FASHIONLAB_FASHN_WEIGHTS", str(weights)))))
             runtimes = self.settings.home_dir / "runtimes"
             if CATVTON_MODEL_ID not in existing:
                 weights = self.model_cache.path_for(CATVTON_MODEL_ID, "official") / "weights"

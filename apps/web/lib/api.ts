@@ -178,3 +178,5 @@ export function submitCampaign(data: FormData): Promise<Job> { return request<Jo
 export function campaignOutputUrl(path: string): string { return `/fashionlab-api${path}`; }
 export function getPlugins(): Promise<import("./types").PluginsResponse> { return request<import("./types").PluginsResponse>("/plugins"); }
 export function activatePlugin(id: string): Promise<{status: string; plugin: Record<string, unknown>}> { return request(`/plugins/${encodeURIComponent(id)}/activate`, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({trust_local_code: true}) }); }
+
+export function updateWardrobeItem(id: string, changes: Record<string, unknown>): Promise<WardrobeItem> { return request<WardrobeItem>(`/wardrobe/${encodeURIComponent(id)}`, {method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(changes)}); }

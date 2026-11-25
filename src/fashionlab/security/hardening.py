@@ -95,10 +95,12 @@ def disk_capacity(
     *,
     required_bytes: int = 0,
     min_free_bytes: int = DEFAULT_MIN_FREE_BYTES,
-    min_free_ratio: float = DEFAULT_MIN_FREE_RATIO,
+    min_free_ratio: float | None = None,
 ) -> DiskCapacity:
     """Return storage capacity with a reserve that scales for larger disks."""
 
+    if min_free_ratio is None:
+        min_free_ratio = float(os.environ.get("FASHIONLAB_MIN_FREE_DISK_RATIO", "0"))
     if required_bytes < 0 or min_free_bytes < 0:
         raise ValueError("disk byte requirements must be non-negative")
     if not 0 <= min_free_ratio < 1:
@@ -121,7 +123,7 @@ def ensure_disk_capacity(
     *,
     required_bytes: int = 0,
     min_free_bytes: int = DEFAULT_MIN_FREE_BYTES,
-    min_free_ratio: float = DEFAULT_MIN_FREE_RATIO,
+    min_free_ratio: float | None = None,
 ) -> DiskCapacity:
     """Raise a typed error when a write would cross the configured disk reserve."""
 

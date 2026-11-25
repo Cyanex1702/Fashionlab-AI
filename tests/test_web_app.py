@@ -9,7 +9,7 @@ WEB = ROOT / "apps" / "web"
 
 def test_nextjs_app_is_present_and_pinned_to_supported_versions() -> None:
     package = json.loads((WEB / "package.json").read_text(encoding="utf-8"))
-    assert package["dependencies"]["next"] == "16.3.3"
+    assert package["dependencies"]["next"] == "16.4.6"
     assert package["dependencies"]["react"] == "19.2.7"
     assert package["dependencies"]["react-dom"] == "19.2.7"
     assert package["scripts"]["build"] == "next build"

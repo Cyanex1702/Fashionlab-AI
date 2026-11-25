@@ -32,7 +32,7 @@ const lab = [
 
 function inferDevice(hardware: HardwareResponse | null): string {
   const raw = hardware?.hardware ?? {};
-  const preferred = raw.preferred_device ?? raw.backend ?? raw.device;
+  const preferred = raw.preferred_backend ?? raw.preferred_device ?? raw.backend ?? raw.device;
   if (typeof preferred === "string" && preferred) return preferred.toUpperCase();
   return "DEVICE";
 }
@@ -109,6 +109,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="main-column">
         <header className="topbar">
+          <details className="compact-navigation"><summary>Menu</summary><nav aria-label="Compact navigation">{[...primary, ...lab].map((item) => <Link key={item.href} href={item.href} onClick={(e) => e.currentTarget.closest("details")?.removeAttribute("open")}>{item.label}</Link>)}</nav></details>
           <div className="topbar-spacer" />
           <div className="topbar-actions">
             <div className={`status-pill ${connected ? "" : "muted"}`} title="Hardware backend">

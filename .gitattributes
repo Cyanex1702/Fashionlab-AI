@@ -6,3 +6,5 @@
 *.whl binary
 *.gz binary
 *.zip binary
+*.mp4 binary
+*.bat text eol=crlf

@@ -236,7 +236,7 @@ def _cuda_precisions(torch_module: ModuleType, major: int | None) -> tuple[Preci
     cuda = getattr(torch_module, "cuda", None)
     bf16_probe = getattr(cuda, "is_bf16_supported", None)
     try:
-        if callable(bf16_probe) and bool(bf16_probe()):
+        if major is not None and major >= 8 and callable(bf16_probe) and bool(bf16_probe()):
             precisions.append(Precision.BF16)
     except (RuntimeError, AssertionError):
         pass
