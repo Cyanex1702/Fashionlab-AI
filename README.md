@@ -22,6 +22,20 @@ FashionLab brings a garment library, image tools, and model workflows into one b
 
 > **Pre-alpha · 0.0.32**. The studio and local garment tools run with the base setup. AI generation requires a compatible runtime, model weights, and hardware.
 
+### How model routing fits into the studio
+
+```mermaid
+flowchart LR
+    A[User workflow] --> B[Stable FashionLab product layer]
+    B --> C{Capability-aware routing}
+    C --> D[VTON provider]
+    C --> E[Image-edit provider]
+    C --> F[Third-party plugin]
+    D --> G[Reproducible result]
+    E --> G
+    F --> G
+```
+
 ## Quick start
 
 ### Windows
@@ -67,9 +81,72 @@ Use a person photo and a garment reference to generate a preview. Set a seed for
 
 The tour shows the studio with the API stopped. The Windows launcher starts both processes.
 
+## Product surfaces
+
+Status legend:** ✅ implemented surface · 🧩 provider/capability dependent · 🧪 experimental
+
+| Product area | What it does | Current state |
+|---|---|---|
+| **Try On** | Person + garment → virtual try-on, AUTO routing, quality/seed/fidelity controls | ✅ Core workflow implemented; real output depends on installed provider/runtime |
+| **Create** | Text/reference-guided fashion creation and garment redesign | 🧩 Provider-dependent image-editing path implemented |
+| **Studio** | Scenes, lighting, lenses, framing, pose and campaign-oriented generation | 🧩 Workflow/UI implemented; generation depends on a compatible image provider |
+| **Wardrobe** | Local garment library, metadata, search, duplication and stylist suggestions | ✅ Implemented |
+| **Projects** | Generation history, branches, reproduce, recipes, thumbnails and comparisons | ✅ Implemented |
+| **Campaigns** | Coordinated shot lists with consistency/reference chaining | ✅ Workflow implemented; model output provider-dependent |
+| **Model Arena** | Same-input comparison, blind labels, timing/VRAM/evaluation signals | ✅ Implemented |
+| **Batch / Ecommerce** | People × garments matrices, CSV manifests, progress and result exports | ✅ Implemented |
+| **Outfit Composer** | Layered outfit planning and sequential preview where native multi-item is unavailable | 🧪 Experimental for built-in single-item VTON providers |
+| **Accessories** | Glasses, hats, jewelry, bags, watches, scarves and shoes | 🧩 Capability-dependent |
+| **Try-Off** | Reconstruct a standalone garment from a dressed-person image | 🧪 Experimental |
+| **Lab** | Hardware, models, controls, plugins, pose, arena, batch, logs/profiling foundations | ✅ Implemented surfaces |
+
+```mermaid
+pie showData
+    title Product surface status mix
+    "Implemented / implemented surfaces" : 7
+    "Provider or capability dependent" : 3
+    "Experimental" : 2
+```
+
+The chart describes the 12 workflows above. Generation still depends on compatible models and hardware.
+
 ## Architecture
 
 ![FashionLab architecture showing interfaces, the FastAPI service, workflow core, model providers, and recorded results](docs/assets/tour/FashionLab_00_architecture.png)
+
+### System flow
+
+![FashionLab system overview with the job queue and provider families](docs/assets/architecture.svg)
+
+```mermaid
+flowchart TB
+    subgraph Clients[Interfaces]
+        WEB[Next.js Studio]
+        CLI[CLI]
+        SDK[Python SDK]
+        GR[Gradio / notebooks]
+    end
+
+    WEB --> PROXY[Same-origin web proxy] --> API[FastAPI /api/v1]
+    CLI --> CORE[Shared Python workflows]
+    SDK --> CORE
+    GR --> CORE
+    CORE --> R
+
+    API --> Q[Bounded persistent queue]
+    Q --> R[Router + AUTO optimizer]
+    R --> H[Hardware advisor]
+    R --> MP[ModelProvider boundary]
+
+    MP --> V[VTON runtimes]
+    MP --> E[Editing runtimes]
+    MP --> P[Plugins]
+
+    R --> M[Projects / recipes / reproducibility]
+    S[Security + trust boundaries] -.-> API
+```
+
+The browser uses the local API. The CLI, Python SDK, and Gradio can also run workflows directly through the shared Python core.
 
 | Layer | Responsibility |
 | --- | --- |
@@ -80,6 +157,24 @@ The tour shows the studio with the API stopped. The Windows launcher starts both
 | **Results** | Projects retain run inputs, outputs, seeds, and recipe settings for review and reruns. Arena and batch tools organize comparisons and job outcomes. |
 
 Read more about the [architecture](docs/architecture.md), [routing](docs/model-routing.md), [API](docs/api.md), and [plugin SDK](docs/plugins.md).
+
+### Try-on request flow
+
+```mermaid
+flowchart LR
+    A[Person image] --> C[Try-on request]
+    B[Garment image] --> C
+    C --> D{AUTO router}
+    D --> E[Capability match]
+    E --> F[Hardware + memory plan]
+    F --> G[Selected ModelProvider]
+    G --> H[Inference]
+    H --> I[Result + reproducibility metadata]
+    F -. explicit opt-in .-> J[Compatible fallback]
+    J --> G
+```
+
+AUTO checks which providers support the request and plans around available memory. When fallback is enabled, an eligible provider can take over after recovery attempts fail. Saved run metadata records the provider and settings used.
 
 ## Model support
 
@@ -108,6 +203,20 @@ npm run build --prefix apps/web
 ```
 
 Use `fashionlab doctor` to inspect the local setup and `fashionlab hardware` to view detected devices. Explore the [Python and CLI core](docs/core.md), [notebooks](notebooks/README.md), and [contribution guide](CONTRIBUTING.md).
+
+## Engineering roadmap
+
+These are planned areas for future work.
+
+```mermaid
+flowchart LR
+    A[GPU smoke matrices] --> B[Reproducible runtime installs]
+    B --> C[Provider fidelity testing]
+    C --> D[UI polish + accessibility]
+    D --> E[Signed releases + provenance]
+    E --> F[Public benchmark fixtures]
+    F --> G[Community plugin ecosystem]
+```
 
 ## License
 
