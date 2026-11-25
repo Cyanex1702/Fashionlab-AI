@@ -118,6 +118,8 @@ The chart describes the 12 workflows above. Generation still depends on compatib
 
 ![FashionLab system overview with the job queue and provider families](docs/assets/architecture.svg)
 
+The overview groups the interfaces together. The flowchart below shows the request paths in the current build.
+
 ```mermaid
 flowchart TB
     subgraph Clients[Interfaces]
@@ -127,7 +129,8 @@ flowchart TB
         GR[Gradio / notebooks]
     end
 
-    WEB --> PROXY[Same-origin web proxy] --> API[FastAPI /api/v1]
+    WEB --> PROXY[Same-origin web proxy]
+    PROXY -->|Launcher session token| API[FastAPI /api/v1]
     CLI --> CORE[Shared Python workflows]
     SDK --> CORE
     GR --> CORE
@@ -143,7 +146,7 @@ flowchart TB
     MP --> P[Plugins]
 
     R --> M[Projects / recipes / reproducibility]
-    S[Security + trust boundaries] -.-> API
+    S[Host, origin, and request size checks] -.-> API
 ```
 
 The browser uses the local API. The CLI, Python SDK, and Gradio can also run workflows directly through the shared Python core.
@@ -170,8 +173,9 @@ flowchart LR
     F --> G[Selected ModelProvider]
     G --> H[Inference]
     H --> I[Result + reproducibility metadata]
-    F -. explicit opt-in .-> J[Compatible fallback]
-    J --> G
+    H -.->|Failure after recovery| J{Fallback enabled?}
+    J -->|Yes, compatible provider| G
+    J -->|Disabled or none available| K[Report failure]
 ```
 
 AUTO checks which providers support the request and plans around available memory. When fallback is enabled, an eligible provider can take over after recovery attempts fail. Saved run metadata records the provider and settings used.
