@@ -109,10 +109,10 @@ The completed Milestone 4 source passed:
 - isolated wheel installation and import/CLI smoke tests
 - heavy-framework import-isolation check: listing built-ins does not import Torch, Diffusers, FASHN VTON, or Hugging Face Hub
 
-The wheel smoke-test environment reused only the runner's already-installed Pillow/PyYAML through `PYTHONPATH`; the FashionLab package itself came from the built wheel.
+The wheel smoke-test environment reused only the test machine's installed Pillow/PyYAML through `PYTHONPATH`; the FashionLab package itself came from the built wheel.
 
 ### Tooling limitation
 
 I tried `uv lock --offline`, `uv run --offline ruff check .`, and `uv run --offline mypy`. All three stopped before running because the pinned optional FASHN VTON Git dependency was missing from the local uv cache and remote Git fetches were unavailable. I had no standalone Ruff or mypy installation.
 
-The host environment's global `pip check` reports an unrelated pre-existing MoviePy/Pillow constraint mismatch. FashionLab's declared Pillow requirement (`>=11,<13`) accepts the runner's Pillow 12.3.0 and its wheel smoke test succeeds.
+The host environment's global `pip check` reports an unrelated pre-existing MoviePy/Pillow constraint mismatch. FashionLab's declared Pillow requirement (`>=11,<13`) accepts the installed Pillow 12.3.0 and its wheel smoke test succeeds.

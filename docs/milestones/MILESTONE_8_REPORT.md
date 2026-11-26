@@ -95,7 +95,7 @@ The expanded suite covers:
 - I did not benchmark FASHN, CatVTON, or CatV2TON with real inputs because the required weights, research runtime, and GPU setup were unavailable.
 - Peak memory is best-effort and framework/runtime dependent.
 - Built-in benchmark image assets and a formal multi-model comparison corpus are intentionally deferred to the later Model Arena / benchmark-suite work.
-- Ruff/mypy/`uv lock` execution depends on resolving the pinned optional FASHN Git dependency; this offline runner may not have that commit cached.
+- Ruff/mypy/`uv lock` execution depends on resolving the pinned optional FASHN Git dependency; my offline test setup may not have that commit cached.
 
 ## How to run
 
@@ -139,7 +139,7 @@ Milestone 9 — FastAPI Backend.
 - Local Gradio server startup/close on `127.0.0.1`: passed.
 - Wheel build: passed.
 - Wheel metadata contains Pillow/PyYAML core requirements and keeps Gradio/Hub/FASHN optional.
-- Wheel target-install smoke: passed for `fashionlab info` and the system benchmark using the runner's existing core dependencies.
+- Wheel target-install smoke: passed for `fashionlab info` and the system benchmark using the existing core dependencies.
 - Plain wheel/core import does not import Torch.
 
 `uv lock --offline`, Ruff, and mypy were attempted. Dependency resolution stops first on the pinned optional FASHN Git commit because remote Git fetches are disabled and that commit is not cached. Therefore no Ruff/mypy success is claimed.

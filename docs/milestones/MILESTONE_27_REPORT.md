@@ -25,4 +25,4 @@ Completed as an experimental workflow.
 
 ## Testing boundary
 
-The provider load/generate integration is exercised with injected Diffusers/Torch pipeline doubles, including base/LoRA loading, prompt mapping, dimensions and seeds. This CPU runner does not have the gated FLUX.2 Klein 9B weights, so no real try-off output is claimed.
+The provider load/generate integration is exercised with injected Diffusers/Torch pipeline doubles, including base/LoRA loading, prompt mapping, dimensions and seeds. My CPU test machine did not have the gated FLUX.2 Klein 9B weights, so no real try-off output is claimed.

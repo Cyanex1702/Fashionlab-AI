@@ -47,7 +47,7 @@ Coverage verifies:
 
 ## Known limitations
 
-- The current runner is not a Kaggle hosted session, so no Kaggle GPU allocation or saved-version execution is claimed.
+- I ran these checks outside Kaggle and could not verify GPU allocation or execution of a saved notebook version.
 - Internet-disabled Kaggle sessions need pre-attached model/runtime resources.
 - Real VTON weights/runtimes are not available in this verification environment, so no fake hosted inference image is reported.
 
@@ -82,4 +82,4 @@ FashionLab version         0.0.22
 Milestone                  21
 ```
 
-No hosted Kaggle GPU/model inference is claimed from this non-Kaggle verification runner.
+These local checks did not verify model inference on a Kaggle GPU.

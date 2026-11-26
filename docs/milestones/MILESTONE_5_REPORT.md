@@ -194,7 +194,7 @@ Coverage includes:
 
 ## Known limitations
 
-- This execution runner cannot resolve live Hugging Face downloads because outbound DNS/network access is unavailable. Hub integration is therefore tested with injected/mocked Hub responses and snapshot downloaders.
+- My test machine cannot resolve live Hugging Face downloads because outbound DNS/network access is unavailable. Hub integration is therefore tested with injected/mocked Hub responses and snapshot downloaders.
 - No arbitrary Hugging Face model is automatically turned into a FashionLab provider. This is deliberate.
 - `FASHIONLAB_ALLOW_REMOTE_CODE` is only a policy gate/foundation in Milestone 5; there is no generic remote-code model loader yet.
 - The manager does not automatically convert pickle weights to safetensors.

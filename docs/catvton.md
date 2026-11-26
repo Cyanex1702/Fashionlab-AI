@@ -84,7 +84,7 @@ The adapter currently declares CUDA only because the official app/runtime path i
 
 ## Limitations
 
-- No real GPU inference was executed in the milestone build runner.
+- I did not run real GPU inference for this milestone.
 - Automatic garment-category detection is not yet implemented.
 - Runtime dependency isolation across incompatible Python/Torch environments is future worker/container work.
 - AUTO fallback after generation failure is not implemented yet.

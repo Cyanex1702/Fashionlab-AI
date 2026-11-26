@@ -61,13 +61,13 @@ Milestone 10 uses local CSS and local SVG icon components rather than introducin
 - Full Python suite with web contract tests.
 - Python compilation.
 - FastAPI health/API smoke after version/milestone bump.
-- TypeScript parser pass using the runner's global TypeScript compiler; no TypeScript syntax-class errors were reported.
+- TypeScript parser pass using my installed TypeScript compiler; no TypeScript syntax-class errors were reported.
 - Final source manifest verification.
 - Wheel build/install smoke.
 
 ## Environment limitations
 
-The execution runner does not have Next.js/React packages cached and npm registry access is unavailable, so `npm install`, `npm run typecheck`, and `npm run build` cannot complete here. A global TypeScript compiler is available and was used to parse the source; it stops on missing Next/React type declarations as expected, with no parser/syntax-class errors.
+I could not complete `npm install`, `npm run typecheck`, or `npm run build` because my test machine had no cached Next.js or React packages and could not reach npm. The installed TypeScript compiler reported missing dependency types and no syntax errors.
 
 The existing Python dev-tool limitation also remains: offline `uv` resolution stops on the pinned optional FASHN Git dependency before Ruff/mypy can execute.
 

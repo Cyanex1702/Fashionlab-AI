@@ -24,7 +24,7 @@ API. Optional detector code is loaded only when extraction is requested.
 ## Known limitations
 
 Real DWPose inference requires the optional detector runtime and model artifacts. Those assets are
-not bundled by FashionLab and were not available in the release runner.
+not bundled by FashionLab and were not available on the release test machine.
 
 ## Verification
 

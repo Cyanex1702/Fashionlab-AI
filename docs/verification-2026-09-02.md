@@ -12,7 +12,7 @@ This report records what was actually exercised while preparing the GitHub-ready
 | FastAPI in-process smoke | ✅ PASS | Health, security, hardware, models, plugins, controls, pose/studio presets, outfit/accessory/try-off capabilities |
 | Real Uvicorn startup | ✅ PASS | Wheel-based CLI started server; `/api/v1/health` and `/docs` returned HTTP 200 |
 | Remote Bearer auth smoke | ✅ PASS | Unauthenticated request returned 401; valid token returned 200 |
-| Hardware Advisor | ✅ PASS | Correctly detected CPU-only runner and returned conservative ECO recommendation |
+| Hardware Advisor | ✅ PASS | Correctly detected the CPU-only test machine and returned conservative ECO recommendation |
 | System benchmark | ✅ PASS | 6/6 CPU/preprocessing microbenchmark cases passed; correctly labeled as **not model inference** |
 | CLI parser/help smoke | ✅ PASS | All **18** implemented top-level commands accept `--help`; a stale README-only `studio` CLI claim was found and removed |
 | Built-in provider discovery | ✅ PASS | FASHN, CatVTON, CatV2TON, Qwen Image Edit and experimental Try-Off adapters report availability/license/capability diagnostics without importing unavailable runtimes |
@@ -24,9 +24,9 @@ This report records what was actually exercised while preparing the GitHub-ready
 | README/doc local links | ✅ PASS | No broken local Markdown/image links found |
 | Secret-pattern scan | ✅ PASS | No committed token/private-key pattern found outside documented placeholders |
 | Web local-import scan | ✅ PASS | All `@/` and relative TS/TSX imports resolve to files in the source tree |
-| TypeScript parser smoke | ✅ PASS with environment limitation | Global `tsc` found no parser/syntax-class errors; dependency types are unavailable because `node_modules` cannot be installed in this offline runner |
-| Full Next.js `npm run typecheck` / `npm run build` | ⚠️ NOT RUN | Runner has no outbound DNS and no cached Next/React packages |
-| Ruff / mypy | ⚠️ NOT RUN locally | Tools are not installed/cached and the runner cannot reach package registries; CI installs and runs them |
+| TypeScript parser smoke | ✅ PASS with environment limitation | Global `tsc` found no parser/syntax-class errors; dependency types are unavailable because `node_modules` cannot be installed in my offline test setup |
+| Full Next.js `npm run typecheck` / `npm run build` | ⚠️ NOT RUN | The test machine had no outbound DNS and no cached Next/React packages |
+| Ruff / mypy | ⚠️ NOT RUN locally | Tools are not installed/cached and the test machine could not reach package registries; CI installs and runs them |
 | Dependency vulnerability audit | ⚠️ CI GATE | Network-backed `pip-audit`/npm checks cannot resolve registries here; Dependabot + CI audit + CodeQL are configured |
 | Real VTON / Studio GPU inference | ⚠️ NOT VERIFIED here | No CUDA GPU and no third-party model weights/runtimes were installed |
 
@@ -36,7 +36,7 @@ This report records what was actually exercised while preparing the GitHub-ready
 
 The complete Python suite passes after the GitHub/documentation changes. The test suite covers the architecture from core contracts through APIs, providers, queues, projects, plugins, remote mode and release hardening.
 
-### 2. The runner is CPU-only
+### 2. The test machine was CPU-only
 
 FashionLab correctly reported no accelerator and did not pretend CPU benchmarking measured VTON inference. The real-model benchmark path remains separate by design.
 

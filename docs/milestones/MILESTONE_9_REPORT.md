@@ -83,7 +83,7 @@ The test suite covers queue execution off the caller thread, cancellation, API v
 - Generated output cleanup/retention policy is still basic.
 - Server is localhost-only until token authentication/remote mode is implemented.
 - I could not run real FASHN, CatVTON, or CatV2TON GPU inference without the complete runtimes, weights, and accelerator setup.
-- Ruff/mypy/`uv lock` remain constrained by the runner's offline resolution of the pinned FASHN Git dependency; no false success is claimed.
+- Ruff/mypy/`uv lock` remain constrained by offline resolution of the pinned FASHN Git dependency; no false success is claimed.
 
 ## How to run
 

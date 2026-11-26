@@ -54,7 +54,7 @@ Coverage includes:
 
 ## Known limitations
 
-- Real Qwen2.5-VL model weights are not available in this execution runner, so no semantic VLM result is claimed.
+- I did not verify a semantic VLM result because Qwen2.5-VL weights were unavailable on my test machine.
 - Heuristic garment fidelity is intentionally weak and cannot localize garment regions.
 - Auto Repair is one best-effort image-edit pass; it is not guaranteed to improve every result.
 - True region-specific repair can be layered onto the existing mask/control architecture later.

@@ -85,4 +85,4 @@ FashionLab version         0.0.22
 Milestone                  21 (combined release)
 ```
 
-No hosted Colab GPU/model inference is claimed from this non-Colab verification runner.
+These local checks did not verify model inference on a Colab GPU.

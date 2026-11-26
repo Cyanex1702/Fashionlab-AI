@@ -51,9 +51,9 @@ wheel build (--no-build-isolation)       PASS
 
 Test coverage includes simulated CUDA/NVIDIA, ROCm, MPS, XPU, CPU fallback, hardware-only NVIDIA detection, multiple VRAM recommendation tiers, storage/RAM reporting, CLI output, and JSON serialization.
 
-## Actual runner hardware smoke test
+## Hardware smoke test
 
-The provided runner reported a CPU-only usable runtime with PyTorch `2.10.0+cpu`, so FashionLab correctly selected `cpu`, recommended the `ECO` profile, FP32, batch 1, and a conservative `512x768` baseline. No GPU result was fabricated.
+My test machine reported a CPU-only usable runtime with PyTorch `2.10.0+cpu`, so FashionLab correctly selected `cpu`, recommended the `ECO` profile, FP32, batch 1, and a conservative `512x768` baseline. No GPU result was fabricated.
 
 ## Tooling limitation
 

@@ -33,7 +33,7 @@ TLS is not embedded into the FastAPI process. Remote FashionLab continues to req
 
 The milestone explicitly reviewed path traversal/symlink escape, malformed/oversized uploads, remote code defaults, API authentication, dependency advisory process, model licensing metadata, queue overload, disk exhaustion, CUDA OOM behavior, crash recovery, and worker concurrency.
 
-CUDA OOM recovery continues to use the existing AUTO optimization/retry subsystem; no fake GPU success is claimed in this CPU-only release runner.
+CUDA OOM recovery continues to use the existing AUTO optimization/retry subsystem; the CPU-only release checks did not verify GPU recovery.
 
 ## Tests
 

@@ -35,7 +35,7 @@ Duplicate copies persistent outputs/metadata without invoking inference. Branch/
 - `compileall`: passed.
 - Project CRUD/history/recipe/path-containment tests: passed.
 - API save/reproduce/branch/duplicate/compare tests: passed.
-- TypeScript parser check: zero TS1xxx syntax/parser errors; dependency-backed Next typecheck/build unavailable because npm dependencies are not installed in this offline runner.
+- TypeScript parser check: zero TS1xxx syntax/parser errors; dependency-backed Next typecheck/build unavailable because npm dependencies are not installed in my offline test setup.
 
 ## Known limitations
 

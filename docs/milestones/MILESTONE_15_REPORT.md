@@ -22,7 +22,7 @@ heavy ML imports remain lazy.
 
 ## Known limitations
 
-The release runner does not contain the full Qwen runtime/weights or a suitable accelerator, so no
+My release test machine did not have the full Qwen runtime/weights or a suitable accelerator, so no
 real Studio image is claimed. Provider invocation is covered through injected/mocked pipelines.
 
 ## Verification

@@ -130,6 +130,6 @@ wheel target install       PASS
 core import isolation      PASS (Torch not imported by `import fashionlab`)
 ```
 
-The verification runner is CPU-only. Its real hardware report selected ECO, 512x768, FP32 and host-memory live-memory reporting. No accelerator result was fabricated.
+My test machine was CPU-only. Its real hardware report selected ECO, 512x768, FP32 and host-memory live-memory reporting. No accelerator result was fabricated.
 
-`uv lock --offline`, Ruff, and mypy were attempted. They could not reach execution because the optional FASHN runtime is pinned to a Git commit that is not present in the runner's local uv cache, while remote Git fetches are disabled. This is recorded as a tooling-environment limitation rather than a successful check.
+`uv lock --offline`, Ruff, and mypy were attempted. They could not reach execution because the optional FASHN runtime is pinned to a Git commit that is not present in the test machine's local uv cache, while remote Git fetches are disabled. This is recorded as a tooling-environment limitation rather than a successful check.

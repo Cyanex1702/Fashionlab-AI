@@ -33,7 +33,7 @@ The remote client does not create a second inference stack. It submits the same 
 - Real remote CLI health/worker calls succeeded against the running server.
 - Real remote CLI try-on was exercised against an authenticated dummy-provider server; the asynchronous job completed and the output downloaded successfully.
 - Python compilation passed.
-- TypeScript source had zero TS1xxx parser/syntax diagnostics; dependency-backed Next.js type checking remains unavailable in this offline runner because Next/React packages are not cached.
+- TypeScript source had zero TS1xxx parser/syntax diagnostics; dependency-backed Next.js type checking remains unavailable in my offline test setup because Next/React packages are not cached.
 
 ### Known limitations
 

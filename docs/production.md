@@ -87,4 +87,4 @@ fashionlab doctor
 fashionlab release check --artifact dist/fashionlab-0.0.32-py3-none-any.whl
 ```
 
-GPU/model smoke tests remain separate because model weights and compatible accelerators may not be present in the release runner.
+GPU/model smoke tests remain separate because model weights and compatible accelerators may not be present in the release test machine.
