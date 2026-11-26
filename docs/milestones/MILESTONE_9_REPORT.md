@@ -82,7 +82,7 @@ The test suite covers queue execution off the caller thread, cancellation, API v
 - One local worker only; Redis and multi-GPU scheduling are future milestones.
 - Generated output cleanup/retention policy is still basic.
 - Server is localhost-only until token authentication/remote mode is implemented.
-- Real FASHN/CatVTON/CatV2TON GPU inference could not be executed in this runner because their complete runtimes/weights/accelerator setup are unavailable.
+- I could not run real FASHN, CatVTON, or CatV2TON GPU inference without the complete runtimes, weights, and accelerator setup.
 - Ruff/mypy/`uv lock` remain constrained by the runner's offline resolution of the pinned FASHN Git dependency; no false success is claimed.
 
 ## How to run

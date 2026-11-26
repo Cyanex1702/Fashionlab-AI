@@ -161,9 +161,9 @@ gradio
 fastapi
 ```
 
-## Tooling limitation in this execution environment
+## Tooling limits
 
-Ruff and mypy are configured in `pyproject.toml`, pre-commit, and GitHub Actions, but their executables are not installed in the provided runtime. The runner also has no usable package-index access for `uv` to fetch missing packages, so the following could not be truthfully executed here:
+I configured Ruff and mypy in `pyproject.toml`, pre-commit, and GitHub Actions. Neither was installed on my test machine, and uv had no package-index access, so I could not run the following checks:
 
 ```text
 uv lock
@@ -191,7 +191,7 @@ Pillow >=11,<13
 PyYAML >=6,<7
 ```
 
-A fully dependency-isolated wheel installation could not be completed offline because fresh environments cannot download Pillow/PyYAML in this runner. The wheel itself installs with `--no-deps`, and runtime smoke tests pass when the already-installed compatible Pillow/PyYAML packages are available.
+I could not complete a dependency-isolated wheel install offline because a fresh environment could not download Pillow or PyYAML. The wheel installed with `--no-deps`, and the runtime smoke tests passed with compatible copies already installed.
 
 ## Known limitations
 

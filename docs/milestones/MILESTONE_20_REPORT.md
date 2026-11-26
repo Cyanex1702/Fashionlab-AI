@@ -52,7 +52,7 @@ Coverage verifies:
 
 ## Known limitations
 
-- This runner cannot execute a genuine hosted Colab session.
+- I could not execute a genuine hosted Colab session during these checks.
 - Colab resource availability/quotas are dynamic and outside FashionLab control.
 - Real FASHN model loading/inference still requires Internet/model weights and an appropriate runtime GPU.
 - A private inline Gradio app may behave differently across future Colab policy/runtime changes; public sharing remains opt-in.

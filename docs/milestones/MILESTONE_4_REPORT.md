@@ -65,7 +65,7 @@ The suite covers:
 
 ## Known limitations
 
-- This runner cannot execute real CatVTON/CatV2TON GPU inference or download their full model stacks.
+- I could not run real CatVTON or CatV2TON GPU inference or download either full model stack during this check.
 - CatV2TON remains experimental because the upstream repository primarily documents dataset evaluation rather than a stable single-image app API.
 - Research-runtime dependency isolation is not yet a persistent subprocess/container worker system.
 - CLI `models load`/`unload` live only for that CLI process. Persistent GPU worker state arrives with the server/worker milestones.
@@ -97,7 +97,7 @@ fashionlab tryon --person person.jpg --garment top.jpg --category top --model ca
 
 Milestone 5 — Model Manager.
 
-## Verification performed in this runner
+## Checks I ran
 
 The completed Milestone 4 source passed:
 
@@ -113,6 +113,6 @@ The wheel smoke-test environment reused only the runner's already-installed Pill
 
 ### Tooling limitation
 
-`uv lock --offline`, `uv run --offline ruff check .`, and `uv run --offline mypy` were attempted. All three stop before execution because the pinned optional FASHN VTON Git dependency is not present in the local uv cache and remote Git fetches are disabled in this runner. Ruff and mypy are not installed as standalone executables here, so no Ruff/mypy success is claimed.
+I tried `uv lock --offline`, `uv run --offline ruff check .`, and `uv run --offline mypy`. All three stopped before running because the pinned optional FASHN VTON Git dependency was missing from the local uv cache and remote Git fetches were unavailable. I had no standalone Ruff or mypy installation.
 
 The host environment's global `pip check` reports an unrelated pre-existing MoviePy/Pillow constraint mismatch. FashionLab's declared Pillow requirement (`>=11,<13`) accepts the runner's Pillow 12.3.0 and its wheel smoke test succeeds.

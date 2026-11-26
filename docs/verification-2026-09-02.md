@@ -16,7 +16,7 @@ This report records what was actually exercised while preparing the GitHub-ready
 | System benchmark | ✅ PASS | 6/6 CPU/preprocessing microbenchmark cases passed; correctly labeled as **not model inference** |
 | CLI parser/help smoke | ✅ PASS | All **18** implemented top-level commands accept `--help`; a stale README-only `studio` CLI claim was found and removed |
 | Built-in provider discovery | ✅ PASS | FASHN, CatVTON, CatV2TON, Qwen Image Edit and experimental Try-Off adapters report availability/license/capability diagnostics without importing unavailable runtimes |
-| Gradio UI construction | ✅ PASS | `Blocks` app built successfully (52 components/blocks in this environment) |
+| Gradio UI construction | ✅ PASS | I built the `Blocks` app successfully and counted 52 components/blocks. |
 | Notebook schema validation | ✅ PASS | Colab, Kaggle and Local notebooks validate as nbformat v4 |
 | Wheel build | ✅ PASS | PEP 517 wheel built locally with existing build tooling |
 | Wheel release verification | ✅ PASS | ZIP integrity, metadata/version and SHA-256 checks passed |
@@ -59,4 +59,4 @@ Wait for all GitHub Actions checks to complete. On at least one supported NVIDIA
 
 ### 6. Known-vulnerable Gradio floor was removed
 
-The local runner carries Gradio 6.5.1, which is below the current project minimum after this audit. The package metadata now requires `gradio>=6.6,<7` for Gradio/notebook extras so fresh installations do not resolve to the known `<=6.5.1` SSRF-vulnerable range. The existing UI construction smoke passed on 6.5.1; CI is responsible for validating the supported `>=6.6` dependency line because this runner has no package-registry access.
+I built the UI with the installed Gradio 6.5.1. This audit raised the minimum to `gradio>=6.6,<7` for the Gradio and notebook extras to exclude the known `<=6.5.1` SSRF-vulnerable range. I left verification of the supported range to CI because my test machine could not reach the package registry.

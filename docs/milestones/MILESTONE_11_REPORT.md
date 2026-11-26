@@ -65,4 +65,4 @@ Milestone 12 — Human Parser and Mask Editor.
 
 - Live Uvicorn smoke: `/api/v1/health` and `/api/v1/projects` returned HTTP 200.
 - `uv lock --offline`, Ruff, and mypy were attempted. They stop during dependency resolution because the pinned optional FASHN Git commit is not cached and remote Git access is disabled, before Ruff/mypy can execute.
-- `npm install --offline` was attempted and stopped with `ENOTCACHED` because the required npm packages are not present in this runner's cache. The globally available TypeScript compiler still parsed the Milestone 11 source with no TS1xxx syntax/parser errors.
+- I tried `npm install --offline`. It stopped with `ENOTCACHED` because the required packages were missing from the local npm cache. The installed TypeScript compiler still parsed the Milestone 11 source without TS1xxx syntax or parser errors.

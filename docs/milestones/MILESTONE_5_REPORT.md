@@ -199,7 +199,7 @@ Coverage includes:
 - `FASHIONLAB_ALLOW_REMOTE_CODE` is only a policy gate/foundation in Milestone 5; there is no generic remote-code model loader yet.
 - The manager does not automatically convert pickle weights to safetensors.
 - OS file-browser launching is intentionally not implemented in the core; `models folder` returns the path.
-- Ruff/mypy/`uv lock` depend on development packages/pinned Git dependencies unavailable in this runner's offline cache; their project configuration remains present and CI is expected to enforce them in a networked environment.
+- I left Ruff, mypy, and `uv lock` to networked CI because the required development packages and pinned Git dependencies were absent from my offline cache. The project keeps its existing check configuration.
 
 ## How to run
 
@@ -244,7 +244,7 @@ fashionlab models        PASS
 fashionlab models installed PASS
 ```
 
-The `0.0.6` wheel was also installed with `--no-deps` into a clean target directory while reusing this runner's already-installed Pillow/PyYAML core dependencies:
+I also installed the `0.0.6` wheel with `--no-deps` into a clean target directory, reusing the Pillow and PyYAML copies already on my machine:
 
 ```text
 wheel target install     PASS

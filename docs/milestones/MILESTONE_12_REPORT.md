@@ -37,4 +37,4 @@ The ATR model has arm labels rather than explicit hand labels, so the current "P
 
 Combined Milestones 12–13 regression suite: **177 tests passed** on Python 3.13.5. Python compilation passed. FastAPI parsing/mask endpoints passed through TestClient and a real localhost server smoke. Plain `import fashionlab` does not import Torch or Transformers.
 
-Real SegFormer weight inference was not claimed in this runner because Transformers/model weights are not installed/cached. The adapter is tested through an injected pipeline boundary and preserves source resolution.
+I tested the SegFormer adapter with an injected pipeline and verified it preserves source resolution. I did not run real SegFormer inference because Transformers and the model weights were unavailable.

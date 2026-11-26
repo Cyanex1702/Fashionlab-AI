@@ -30,12 +30,9 @@ API result encoding, image-edit request routing, sketch-to-fashion prompts and w
 
 ## Known limitations
 
-Real text-guided redesign/sketch inference was not run in the release environment because the
-optional Qwen runtime/weights and suitable accelerator are not present. No generated AI output is
-fabricated.
+I did not run text-guided redesign or sketch inference for this release check because the optional Qwen runtime, weights, and suitable accelerator were unavailable.
 
 ## Combined release regression
 
 The pre-packaging Milestone 17 regression suite completed with **195 passing tests**. Deterministic
-recolor/material/pattern paths were executed directly. AI redesign remains provider-integration
-tested because the optional high-end image-edit runtime/weights are not present in this runner.
+recolor/material/pattern paths were executed directly. I tested AI redesign at the provider boundary because the optional image-edit runtime and weights were unavailable.

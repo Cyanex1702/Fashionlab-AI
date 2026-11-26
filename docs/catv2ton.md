@@ -70,7 +70,7 @@ The RGB mask conversion is intentional: CatV2TON's video-style VAE expects three
 ## Limitations
 
 - CUDA only in the current adapter.
-- No real GPU integration test was possible in this runner.
+- I could not run a real GPU integration test during this check.
 - Upstream standalone-image behavior remains experimental.
 - No video interface is exposed through FashionLab yet even though CatV2TON supports video research workflows.
 - Do not treat the current weights as commercially usable.

@@ -42,4 +42,4 @@ Schema compatibility, incompatible API rejection, metadata-only discovery, sampl
 - final wheel exposes `fashionlab.sdk` API 1.0 without importing heavyweight ML/server libraries;
 - TypeScript parser diagnostics: zero TS1xxx syntax/parser errors.
 
-`uv lock --offline` remains blocked by the pre-existing uncached pinned FASHN Git dependency. Ruff/mypy executables are not available independently in this runner, so no false success is claimed for those checks.
+The pinned FASHN Git dependency was absent from the local cache, so `uv lock --offline` was blocked. Ruff and mypy were also unavailable as standalone commands.

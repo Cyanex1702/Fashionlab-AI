@@ -251,7 +251,7 @@ The unit/integration suite covers:
 
 ## Real-model integration status
 
-A real FASHN AI output was **not** generated in this execution environment.
+I did not generate a real FASHN AI result for this milestone.
 
 The runner has no external Git/Hugging Face package/model network access, `fashn_vton` is not installed, and it has no suitable model weights/GPU runtime available for the full smoke test. The adapter is therefore verified against the official public API and a mocked pipeline boundary, but the following remains outstanding on a networked GPU machine:
 
@@ -271,7 +271,7 @@ No fake generated image is included or claimed.
 
 ## Tooling limitation
 
-This environment does not have Ruff or mypy installed. `uv lock --offline`, `uv run --offline --group dev ruff check .`, and `uv run --offline --group dev mypy` were attempted, but uv could not fetch the pinned optional FASHN Git revision while network access was disabled.
+Ruff and mypy were absent from my test machine. I tried `uv lock --offline`, `uv run --offline --group dev ruff check .`, and `uv run --offline --group dev mypy`. All three stopped because uv could not fetch the pinned optional FASHN Git revision while offline.
 
 The direct Git pin is intentionally retained instead of weakening reproducibility merely to make an offline lock succeed. CI/Ruff/mypy configuration remains present for a normal networked development runner.
 

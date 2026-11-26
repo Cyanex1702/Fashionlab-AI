@@ -71,7 +71,7 @@ The execution runner does not have Next.js/React packages cached and npm registr
 
 The existing Python dev-tool limitation also remains: offline `uv` resolution stops on the pinned optional FASHN Git dependency before Ruff/mypy can execute.
 
-No claim of a successful Next.js production bundle is made in this environment.
+I did not verify a successful Next.js production build during this milestone.
 
 ## How to run
 

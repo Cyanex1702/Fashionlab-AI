@@ -4,7 +4,7 @@
 
 **Implemented and verified at the framework/test level.**
 
-FashionLab 0.0.9 adds objective local benchmark execution and persistence. Real VTON metrics are produced only when a real provider is explicitly benchmarked with person + garment inputs. This environment does not contain the full VTON runtimes/weights/GPU needed to claim real FASHN/CatVTON/CatV2TON inference results.
+FashionLab 0.0.9 adds local benchmarks and saves their results. Real VTON metrics require running a real provider on person and garment inputs. My test setup lacked the runtimes, weights, and GPU setup for real FASHN, CatVTON, or CatV2TON inference.
 
 ## What was added
 
@@ -92,7 +92,7 @@ The expanded suite covers:
 
 ## Known limitations
 
-- No real FASHN/CatVTON/CatV2TON benchmark result is claimed in this runner because the required weights/research runtime/GPU setup is unavailable.
+- I did not benchmark FASHN, CatVTON, or CatV2TON with real inputs because the required weights, research runtime, and GPU setup were unavailable.
 - Peak memory is best-effort and framework/runtime dependent.
 - Built-in benchmark image assets and a formal multi-model comparison corpus are intentionally deferred to the later Model Arena / benchmark-suite work.
 - Ruff/mypy/`uv lock` execution depends on resolving the pinned optional FASHN Git dependency; this offline runner may not have that commit cached.

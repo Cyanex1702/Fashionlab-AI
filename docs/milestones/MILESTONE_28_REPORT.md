@@ -29,7 +29,7 @@ Campaign contracts, deterministic seeds, reference chaining, partial failures, p
 
 ## Known limitations
 
-Real cross-frame consistency depends on the installed Studio provider. This runner does not contain the heavyweight Qwen Studio runtime/weights, so no fake campaign imagery is claimed.
+Real cross-frame consistency depends on the installed Studio provider. I did not generate campaign imagery for this check because the Qwen Studio runtime and weights were unavailable.
 
 ## Verification
 
@@ -39,4 +39,4 @@ Real cross-frame consistency depends on the installed Studio provider. This runn
 - final wheel contains the campaign package and imports without Torch/FastAPI/Diffusers;
 - TypeScript parser diagnostics: zero TS1xxx syntax/parser errors.
 
-A real heavyweight Studio campaign was not fabricated because the optional Qwen image-edit runtime and weights are not installed in this runner.
+I did not run a real Studio campaign with the optional heavyweight Qwen image-edit runtime and weights.

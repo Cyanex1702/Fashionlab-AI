@@ -76,4 +76,4 @@ The installed Gradio version available in the verification environment was 6.5.1
 
 ### Tooling limitation
 
-`uv lock --offline`, `uv run --offline ruff check .`, and `uv run --offline mypy` were attempted. Resolution stops before those tools can run because the already-pinned optional `fashn-vton` Git commit is not present in the local uv cache and this runner forbids remote Git fetches. No Ruff/mypy success is claimed.
+I tried `uv lock --offline`, `uv run --offline ruff check .`, and `uv run --offline mypy`. Resolution stopped before any of those checks could run because the pinned optional `fashn-vton` commit was absent from the local uv cache and remote Git fetches were unavailable.

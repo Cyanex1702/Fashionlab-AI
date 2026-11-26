@@ -40,7 +40,7 @@ Persistent storage remains shared through the configured FashionLab cache/data/p
 
 ### Known limitations
 
-- This runner has no multiple physical GPUs, so real simultaneous CUDA inference on two devices cannot be claimed.
+- I had no second physical GPU available to verify simultaneous CUDA inference on two devices.
 - Multi-GPU model parallelism for one giant model is not implemented; Milestone 23 schedules independent jobs per GPU.
 - Dedicated batch/ecommerce orchestration comes in Milestone 24.
 

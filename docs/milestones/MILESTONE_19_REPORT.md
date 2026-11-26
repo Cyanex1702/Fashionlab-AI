@@ -64,7 +64,7 @@ Coverage includes:
 
 ## Known limitations
 
-- Real FASHN/CatVTON/CatV2TON weights/runtimes are not installed in this runner, so no real cross-model visual comparison is claimed here.
+- I could not compare real FASHN, CatVTON, and CatV2TON outputs because their model weights and runtimes were unavailable.
 - Providers can have different native resolutions/preprocessing unless the user supplies a common resolution that every adapter supports.
 - Model Arena currently focuses on virtual try-on. The contracts can later be generalized to Studio/image-edit tasks.
 - Multi-GPU parallel Arena execution remains scheduled for the multi-GPU milestone; current comparisons execute sequentially through the local process.

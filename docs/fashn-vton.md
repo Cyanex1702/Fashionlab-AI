@@ -118,4 +118,4 @@ The test suite uses a fake `TryOnPipeline` implementing the same call boundary. 
 - friendly OOM conversion;
 - unload behavior.
 
-This runner cannot download the real weights or install/execute the pinned GPU runtime because it has no external package/model network access. A real GPU smoke test therefore remains explicitly outstanding rather than being simulated.
+I could not download the real weights or install and run the pinned GPU runtime during this check because external package and model downloads were unavailable. This check left real GPU inference unverified.

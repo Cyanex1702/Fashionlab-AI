@@ -30,11 +30,11 @@ Release checks distinguish `fail` from `warn`. Unknown or commercially restricte
 - wheel/sdist build, artifact verification, and fresh-venv install/CLI smoke checks are part of the final release gate.
 - the Python regression suite includes static Next.js source checks; a local `next build`/TypeScript run is not claimed because this offline handoff has no installed `apps/web/node_modules` or package lock.
 
-`ruff` and `mypy` are configured by the project but are not installed/cached in this offline runner, so this handoff does not falsely report those two commands as executed. Network-backed dependency advisory lookup is delegated to CI, where `pip-audit` is configured.
+I could not run Ruff or mypy because neither was installed or cached on my offline test machine. I left network-backed advisory checks to CI, where the project configures `pip-audit`.
 
 ## Known limitations
 
-GPU/model integration is not asserted unless the runner has the required hardware and model weights. The local release runner is also not a substitute for network-backed dependency advisory data or a full frontend dependency install/build.
+I verify GPU and model integration only when the required hardware and weights are available. These local release checks cannot replace a network-backed advisory lookup or a full frontend dependency install and build.
 
 ## How to verify
 
